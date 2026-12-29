@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from backend.app.analyzer import analyze_request
+from backend.app.schemas import AnalyzeRequest, AnalyzeResponse
 
 app = FastAPI(
     title="BriefReady API",
@@ -21,3 +23,8 @@ def health_check():
         "status": "healthy",
         "service": "BriefReady Backend"
     }
+
+
+@app.post("/analyze", response_model=AnalyzeResponse)
+def analyze(data: AnalyzeRequest):
+    return analyze_request(data.project_request)
